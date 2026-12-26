@@ -9,6 +9,8 @@
   <img src="https://img.shields.io/badge/LLM-Mistral%207B-orange?style=for-the-badge" />
 </p>
 
+<p align="center"><b>Website:</b> <a href="https://tenderextractpro.vercel.app">tenderextractpro.vercel.app</a></p>
+
 A production-grade RAG pipeline for extracting technical specifications and scope of work from tender documents. Processes real PDF, DOCX, and image files through a 6-stage pipeline: ingestion, table extraction, chunking, hybrid retrieval, LLM extraction, and grounding validation. 
 
 <span style="color: #e53e3e; font-weight: bold;">NEW:</span> Includes an LLM-powered <strong>Scoring and Ranking</strong> mechanism to evaluate the extracted tender against a customized Company Profile to determine match score and cost feasibility.

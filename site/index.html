@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TenderExtractPro: every spec, with its page</title>
+<meta name="description" content="Reads tender PDFs and pulls out each requirement with its source page. Runs on your own machine with open models.">
+<meta property="og:title" content="TenderExtractPro: every spec, with its page">
+<meta property="og:description" content="Reads tender PDFs and pulls out each requirement with its source page.">
+<meta property="og:image" content="https://tenderextractpro.vercel.app/og.jpg">
+<meta property="og:url" content="https://tenderextractpro.vercel.app/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="container nav"><a class="mark" href="#main"><img src="logo.svg" alt="" width="34" height="34">TenderExtractPro</a><nav aria-label="Main"><a href="#check">Check a spec</a><a href="#stages">How it works</a><a href="https://github.com/prathameshfuke/TenderExtractPro">GitHub</a></nav></header>
+<main id="main">
+<section class="hero container">
+  <div><h1>Every spec, with its page.</h1><p class="lead">Reads a tender PDF and pulls out each requirement with its source.</p>
+  <div class="actions"><a class="btn btn--primary" href="#run">Run it yourself</a><a class="btn" href="#check">Check a spec</a></div></div>
+  <figure class="sheet"><figcaption><b>globaltender1576.pdf</b><span>48 pages, 8 specs found</span></figcaption>
+    <table><thead><tr><th>Component</th><th class="r">Match</th><th class="r">Page</th></tr></thead><tbody>
+    <tr><td>Central field of the superconducting magnet</td><td class="num">0.62</td><td class="num">21</td></tr>
+    <tr><td>Field homogeneity</td><td class="num">0.54</td><td class="num">21</td></tr>
+    <tr><td>Cryocooler cooling power</td><td class="num">0.45</td><td class="num">21</td></tr>
+    <tr><td>Cryocooler base temperature</td><td class="num">0.63</td><td class="num">21</td></tr>
+    <tr class="on"><td>Helium compressor, 20 m gas lines</td><td class="num">1.00</td><td class="num">21</td></tr>
+    <tr><td>Water chiller, 5TR or more</td><td class="num">0.54</td><td class="num">21</td></tr>
+    <tr><td>Reversible power supply, 16-bit</td><td class="num">0.63</td><td class="num">21</td></tr>
+    <tr><td>Helium compressor</td><td class="num">0.99</td><td class="num">31</td></tr>
+    </tbody></table></figure>
+</section>
+
+<section class="check container" id="check">
+  <h2>Pick a spec. Read its line.</h2>
+  <div class="pair">
+    <div class="picks" role="group" aria-label="Extracted specs">
+      <button type="button" aria-pressed="true" data-k="1"><span>Central field</span><b>9.0 T minimum</b></button>
+      <button type="button" aria-pressed="false" data-k="2"><span>Field homogeneity</span><b>±0.1% over 1 cm</b></button>
+      <button type="button" aria-pressed="false" data-k="3"><span>Cooling power</span><b>1.0 W at 4.2 K</b></button>
+      <button type="button" aria-pressed="false" data-k="4"><span>Base temperature</span><b>under 4 K</b></button>
+      <button type="button" aria-pressed="false" data-k="5"><span>Gas lines</span><b>20 m minimum</b></button>
+    </div>
+    <figure class="sheet page"><figcaption><b>Schedule of requirements</b><span>Page 21 of 48</span></figcaption>
+      <ol>
+        <li data-k="1" class="hit">Central Field of cryogen-free superconducting magnet required: <mark>9.0 T (minimum)</mark> in room-temperature clear bore of 50 mm diameter (minimum).</li>
+        <li data-k="2">Field homogeneity: <mark>±0.1% homogeneity over a 1 cm</mark> Diameter Spherical Volume (DSV) (data required)</li>
+        <li data-k="3">Cryocooler cooling power: Pulse tube 2 stage cooling with at least <mark>1.0W @ 4.2 K</mark> on the second stage</li>
+        <li data-k="4">Cryocooler base temperature: <mark>&lt;4K</mark>. Temperature measurement and monitoring system included with temperature display</li>
+        <li data-k="5">Helium compressor included, with flexible gas lines (<mark>20 m long minimum</mark>)</li>
+      </ol>
+      <p class="src">From a public IISER Pune tender in the project’s test set.</p></figure>
+  </div>
+</section>
+
+<section class="cut"><div class="container">
+  <div class="cut-head"><h2>No match in the source, no place in the table</h2><p class="lead">Each spec is compared with the text it came from. Below 0.40, it is dropped. Move the line.</p></div>
+  <div class="slide"><label for="th">Lowest score to keep</label><output id="thOut" for="th">0.40</output><input id="th" type="range" min="0.3" max="1" step="0.01" value="0.4"></div>
+  <ul class="bars" id="bars">
+    <li data-s="1"><span>Helium compressor, 20 m gas lines</span></li><li data-s="0.99"><span>Helium compressor</span></li><li data-s="0.63"><span>Cryocooler base temperature</span></li><li data-s="0.63"><span>Reversible power supply</span></li><li data-s="0.62"><span>Central field</span></li><li data-s="0.54"><span>Field homogeneity</span></li><li data-s="0.54"><span>Water chiller</span></li><li data-s="0.45"><span>Cryocooler cooling power</span></li>
+  </ul>
+  <p id="kept" aria-live="polite">8 of 8 specs kept</p>
+</div></section>
+
+<section class="blank"><div class="container blank-in">
+  <div><h2>It says when it doesn’t know</h2><p class="lead">The model is told never to fill a gap. A missing field reads <code>NOT_FOUND</code>, and a weak row is marked low.</p></div>
+<pre tabindex="0" aria-label="A row from the sample output"><code>"item_name": "Superconducting Magnet and Accessories",
+"tolerance": <b>"NOT_FOUND"</b>,
+"standard_reference": <b>"NOT_FOUND"</b>,
+"material": <b>"NOT_FOUND"</b>,
+"source": { "chunk_id": "table_001_row_1", "page": 1 },
+"confidence": <b>"LOW"</b></code></pre>
+</div></section>
+
+<section class="stages container" id="stages">
+  <h2>From PDF to table</h2>
+  <table><thead><tr><th>Stage</th><th>What happens</th><th>What does it</th></tr></thead><tbody>
+    <tr><td>Read</td><td>Opens PDF, Word and image files, with OCR for scans</td><td>PyMuPDF, Tesseract</td></tr>
+    <tr><td>Tables</td><td>Pulls out tables, row by row</td><td>pdfplumber, optional Qwen2-VL</td></tr>
+    <tr><td>Split</td><td>Breaks text where the meaning changes</td><td>Semantic chunking</td></tr>
+    <tr><td>Search</td><td>Finds passages by word and by meaning, then reranks</td><td>BM25, Qdrant, cross-encoder</td></tr>
+    <tr><td>Extract</td><td>Writes each spec with its source</td><td>Mistral 7B</td></tr>
+    <tr><td>Verify</td><td>Compares every spec with the source text</td><td>rapidfuzz</td></tr>
+  </tbody></table>
+</section>
+
+<section class="app container"><h2>The source is one click away</h2>
+  <figure><img src="app.jpg" width="2034" height="1469" loading="lazy" alt="TenderExtractPro showing eight extracted specs, with a side panel giving the source text and page for Cryocooler base temperature"><figcaption>You can also ask the document questions, or score the tender against your company profile.</figcaption></figure>
+</section>
+
+<section class="run" id="run"><div class="container run-in">
+  <div><h2>Runs on your machine</h2><p class="lead">The tender stays with you. Mistral 7B runs locally, so there is no API key.</p>
+  <p class="need">You need Python 3.12, Node and the model file. It expects an NVIDIA GPU by default. Set <code>REQUIRE_GPU=0</code> to use the CPU, which is slower.</p>
+  <a class="btn btn--primary" href="https://github.com/prathameshfuke/TenderExtractPro/blob/main/SETUP.md">Read the setup guide</a></div>
+  <pre tabindex="0" aria-label="Commands to run it"><code>git clone https://github.com/prathameshfuke/TenderExtractPro
+cd TenderExtractPro
+uv venv && source .venv/bin/activate
+uv pip install -r requirements.txt
+uvicorn api.main:app --port 8000
+
+cd frontend
+npm install && npm run dev</code></pre>
+</div></section>
+</main>
+<footer class="container foot"><p class="mark">TenderExtractPro</p><p>Built by <a href="https://github.com/prathameshfuke">Prathamesh Fuke</a>, with a fix from <a href="https://github.com/gauravvaru">Gaurav Varu</a>. MIT licensed. Read the <a href="https://github.com/prathameshfuke/TenderExtractPro">source on GitHub</a>. Always check a bid against the original tender.</p></footer>
+<script src="app.js" defer></script>
+</body></html>
